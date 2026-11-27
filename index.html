@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia simples e interativo dos planetas do Sistema Solar.">
+  <title>CosmoPedia — Guia dos Planetas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar container" aria-label="Navegação principal">
+      <a class="logo" href="#inicio" aria-label="CosmoPedia início">✦ CosmoPedia</a>
+      <a class="nav-link" href="#planetas">Explorar planetas</a>
+    </nav>
+
+    <div class="hero-content container" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Guia do Sistema Solar</span>
+        <h1>Uma viagem pelos mundos que orbitam o Sol.</h1>
+        <p>Explore os oito planetas, compare suas características e descubra curiosidades sobre a nossa vizinhança cósmica.</p>
+        <a class="button primary-button" href="#planetas">Começar a explorar</a>
+      </div>
+      <div class="hero-planet" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="sun">☼</span></div>
+    </div>
+  </header>
+
+  <main class="container" id="planetas">
+    <section class="section-heading">
+      <div>
+        <span class="eyebrow">Explore a coleção</span>
+        <h2>Planetas do Sistema Solar</h2>
+        <p id="result-count">Carregando planetas...</p>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filtros dos planetas">
+      <label class="search-box">
+        <span class="visually-hidden">Pesquisar planeta</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Pesquisar por nome..." autocomplete="off">
+      </label>
+      <label>
+        <span class="visually-hidden">Filtrar por tipo</span>
+        <select id="type-filter">
+          <option value="todos">Todos os tipos</option>
+          <option value="rochoso">Planetas rochosos</option>
+          <option value="gigante-gasoso">Gigantes gasosos</option>
+          <option value="gigante-gelado">Gigantes gelados</option>
+        </select>
+      </label>
+      <button class="button secondary-button" id="clear-filters" type="button">Limpar filtros</button>
+    </section>
+
+    <section class="planet-grid" id="planet-grid" aria-live="polite"></section>
+    <p class="empty-state" id="empty-state" hidden>Nenhum planeta encontrado. Tente outro nome ou tipo.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <strong>✦ CosmoPedia</strong>
+      <span>Conhecimento para olhar mais longe.</span>
+    </div>
+  </footer>
+
+  <dialog class="planet-dialog" id="planet-dialog">
+    <button class="close-dialog" id="close-dialog" type="button" aria-label="Fechar detalhes">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
